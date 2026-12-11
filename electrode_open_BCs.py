@@ -22,7 +22,7 @@ from matplotlib.colors import ListedColormap, Normalize
 ###########################
 
 ## Grid parameters
-Nx = 512 # 256; % number of grid points along one direction
+Nx = 128 # 256; % number of grid points along one direction
 L = 4.0 * np.pi 
 x = np.linspace(-L/2, L/2, Nx+2) 
 dx = x[1] - x[0]
@@ -248,15 +248,15 @@ def Nm_electrode(phi_1, nm_1):
     return (nm_1) / (1 - phi_1)
 
 ## Initial conditions for Rphi = rho system
-ld = loadmat('electrode_open_BCs_advection.mat')
+ld = loadmat('electrode_close_particle.mat')
 METHOD = 'cubic'  # equivalent to 'makima' in MATLAB
 
-Ny_ld = 512
-Nx_ld = 512
+Ny_ld = 256
+Nx_ld = 256
 Nib_ld = int(len(ld['xib']))
 sz = Ny_ld * Nx_ld
 
-V_rigid_ld = ld['V_rigid']
+# V_rigid_ld = ld['V_rigid']
 ctxt_ld = ld['ctxt_Rphi'].ravel(order='F')
 Phi_ld = ctxt_ld[:sz].reshape(Ny_ld, Nx_ld, order='F')
 N_p_ld = ctxt_ld[sz:2*sz].reshape(Ny_ld, Nx_ld, order='F')
@@ -697,10 +697,10 @@ for t_step in range(N_t):
         Grad_y_Phi_V[0, :] = phi_interpolated_V[1, :] / dx
         Grad_y_Phi_V[-1, :] = beta_BC
 
-        Np_interpolated_U = 0.5 * (Np_full[:, :-1] + Np_full[:, 1:])
-        Nm_interpolated_U = 0.5 * (Nm_full[:, :-1] + Nm_full[:, 1:])
-        Np_interpolated_V = 0.5 * (Np_full[:-1, :] + Np_full[1:, :])
-        Nm_interpolated_V = 0.5 * (Nm_full[:-1, :] + Nm_full[1:, :])
+        Np_interpolated_U = 0.5 * (Np_full[:-1, :] + Np_full[1:, :])
+        Nm_interpolated_U = 0.5 * (Nm_full[:-1, :] + Nm_full[1:, :])
+        Np_interpolated_V = 0.5 * (Np_full[:, :-1] + Np_full[:, 1:])
+        Nm_interpolated_V = 0.5 * (Nm_full[:, :-1] + Nm_full[:, 1:])
 
         bodyForces_x = -(Np_interpolated_U.ravel(order='F') - Nm_interpolated_U.ravel(order='F')) / (2 * delta_layer**2) * Grad_x_Phi_U.ravel(order='F')
         bodyForces_y = -(Np_interpolated_V.ravel(order='F') - Nm_interpolated_V.ravel(order='F')) / (2 * delta_layer**2) * Grad_y_Phi_V.ravel(order='F')

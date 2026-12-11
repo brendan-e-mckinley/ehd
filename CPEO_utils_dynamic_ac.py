@@ -59,7 +59,7 @@ def bspline_kernel(n, dx, normalize=True):
         rgrid = np.linspace(-R, R, max(401, int(8*(k+1))))
         vals = base(rgrid / dx)
         vals = np.nan_to_num(vals, nan=0.0)   # outside support -> 0
-        integral = np.trapz(vals, rgrid)      # integral of φ^n (unscaled)
+        integral = np.trapezoid(vals, rgrid)      # integral of φ^n (unscaled)
         # φ_h(r) = (1/dx) * φ^n(r/dx) so integral over r should be integral/dx
         # we want integral/dx == 1 -> normalization factor = 1 / (integral/dx) = dx / integral
         if integral == 0.0:
