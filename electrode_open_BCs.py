@@ -22,7 +22,7 @@ from matplotlib.colors import ListedColormap, Normalize
 ###########################
 
 ## Grid parameters
-Nx = 256 # 256; % number of grid points along one direction
+Nx = 512 # 256; % number of grid points along one direction
 L = 4.0 * np.pi 
 x = np.linspace(-L/2, L/2, Nx+2) 
 dx = x[1] - x[0]
@@ -248,7 +248,7 @@ def Nm_electrode(phi_1, nm_1):
     return (nm_1) / (1 - phi_1)
 
 ## Initial conditions for Rphi = rho system
-ld = loadmat('electrode_close_particle.mat')
+ld = loadmat('electrode_open_BCs_advection.mat')
 METHOD = 'cubic'  # equivalent to 'makima' in MATLAB
 
 Ny_ld = 256
@@ -744,7 +744,7 @@ for t_step in range(N_t):
     # Np_prev = Np.ravel(order='F')
     # Nm_prev = Nm.ravel(order='F')
 
-   # ------------------------------------------------------
+    # ------------------------------------------------------
     # Shared colormap (defined once)
     # ------------------------------------------------------
     custom_cmap = ListedColormap(plt.get_cmap('cmr.viola', 256)(np.linspace(0.2, 0.8, 256)))
@@ -825,9 +825,9 @@ for t_step in range(N_t):
     N_net = (Np - Nm) / 2
 
     fields = [
-        (N_net, 'N_net', [-0.5, 0.5], f'img/electrode/n_net/electrode_open_BCs_advection.png'),
-        (Np,    'N_p',   [0,  2], f'img/electrode/n_p/electrode_open_BCs_advection.png'),
-        (Nm,    'N_m',   [0,  2], f'img/electrode/n_m/electrode_open_BCs_advection.png'),
+        (N_net, 'N_net', [-0.5, 0.5], f'img/electrode/electrode_open_BCs.png'),
+        (Np,    'N_p',   [0,  2], f'img/electrode/electrode_open_BCs.png'),
+        (Nm,    'N_m',   [0,  2], f'img/electrode/electrode_open_BCs.png'),
     ]
 
     Uint = 0.5 * (U_fluid[:-1, 1:-1] + U_fluid[1:, 1:-1])
@@ -865,7 +865,7 @@ print(f'Full residual = {residual_check_full}')
 ###################################
 
 # Save results
-savemat('electrode_open_BCs_advection.mat', {
+savemat('electrode_open_BCs.mat', {
     'ctxt_Rphi': ctxt,
     'u_next': u_next,
     'Xint': Xint,
