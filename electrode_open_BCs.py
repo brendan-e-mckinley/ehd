@@ -22,7 +22,7 @@ from matplotlib.colors import ListedColormap, Normalize
 ###########################
 
 ## Grid parameters
-Nx = 128 # 256; % number of grid points along one direction
+Nx = 256 # 256; % number of grid points along one direction
 L = 4.0 * np.pi 
 x = np.linspace(-L/2, L/2, Nx+2) 
 dx = x[1] - x[0]
@@ -602,10 +602,6 @@ for t_step in range(N_t):
             err.append(err_curr)
             
             print(f'Iteration {inner_its}: residual = {err_curr}')
-            
-            if err_curr < 1e-4:
-                print('Rphi = rho Converged!')
-                break
 
             ## Boundary conditions for Rphi = rho system
             Phi_BCs = np.zeros_like(Xint)
@@ -641,6 +637,10 @@ for t_step in range(N_t):
                 np.zeros(len(xib)),
                 np.zeros(len(xib))
             ])
+
+            if err_curr < 1e-4:
+                print('Rphi = rho Converged!')
+                break
 
         ctxt = u_next.copy()
 
@@ -747,7 +747,7 @@ for t_step in range(N_t):
    # ------------------------------------------------------
     # Shared colormap (defined once)
     # ------------------------------------------------------
-    custom_cmap = ListedColormap(plt.cm.get_cmap('cmr.viola', 256)(np.linspace(0.2, 0.8, 256)))
+    custom_cmap = ListedColormap(plt.get_cmap('cmr.viola', 256)(np.linspace(0.2, 0.8, 256)))
 
     def plot_field(field, scalars_name, clim, save_path, Xint, Yint, Uint, Vint, radius=1):
         """
