@@ -248,7 +248,7 @@ def Nm_electrode(phi_1, nm_1):
     return (nm_1) / (1 - phi_1)
 
 ## Initial conditions for Rphi = rho system
-ld = loadmat('electrode_open_BCs_advection.mat')
+ld = loadmat('electrode_open_BCs.mat')
 METHOD = 'cubic'  # equivalent to 'makima' in MATLAB
 
 Ny_ld = 256
