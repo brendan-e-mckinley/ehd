@@ -251,8 +251,8 @@ def Nm_electrode(phi_1, nm_1):
 ld = loadmat('electrode_open_BCs.mat')
 METHOD = 'cubic'  # equivalent to 'makima' in MATLAB
 
-Ny_ld = 256
-Nx_ld = 256
+Ny_ld = 512
+Nx_ld = 512
 Nib_ld = int(len(ld['xib']))
 sz = Ny_ld * Nx_ld
 

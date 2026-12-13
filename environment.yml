@@ -1,0 +1,14 @@
+name: cpeo
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy
+  - matplotlib
+  - pyvista
+  - cmasher
+  - numba
+  - scikit-sparse<0.5     # keep the Factor.solve_A API
+  - suitesparse
+  - pip
